@@ -60,11 +60,10 @@ public class Game {
     }
 
     public List<BoatPower> getUsablePowers() {
-        Player player = getCurrentPlayer();
-        if (!powersAvailable || phase != Phase.BATTLE || player.isJammed()) {
+        if (!powersAvailable || phase != Phase.BATTLE) {
             return Collections.emptyList();
         }
-        return player.getAvailablePowers();
+        return getCurrentPlayer().getAvailablePowers();
     }
 
     public boolean placeBoat(Boat boat) {
@@ -101,9 +100,6 @@ public class Game {
             throw new IllegalStateException("Pouvoir indisponible : " + power.getName());
         }
         List<BoardGame.ShotResult> results = power.use(user, getOpponent(user), column, row, orientation, random);
-        if (results == null) {
-            return null;
-        }
         user.markUsed(power);
         endTurn(user);
         return results;
@@ -128,12 +124,9 @@ public class Game {
     }
 
     private void endTurn(Player player) {
-        if (checkVictory(player)) {
-            return;
+        if (!checkVictory(player)) {
+            current = 1 - current;
         }
-        player.setJammed(false);
-        current = 1 - current;
-        getOpponent(player).getBoard().endTemporaryProtections();
     }
 
     private void nextPlacement() {

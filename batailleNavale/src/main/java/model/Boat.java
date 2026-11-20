@@ -3,14 +3,11 @@ package model;
 public class Boat {
     public enum Orientation { HORIZONTAL, VERTICAL }
 
-    public enum Protection { NONE, STEALTH, SHIELD, DECOY }
-
     private final BoatModel model;
     private int x;
     private int y;
     private Orientation orientation;
     private final boolean[][] boatImpact;
-    private Protection protection = Protection.NONE;
 
     public Boat(BoatModel model, int x, int y, Orientation orientation) {
         this.model = model;
@@ -34,14 +31,6 @@ public class Boat {
 
     public Orientation getOrientation() {
         return orientation;
-    }
-
-    public Protection getProtection() {
-        return protection;
-    }
-
-    public void setProtection(Protection protection) {
-        this.protection = protection;
     }
 
     public int getColumns() {
@@ -90,14 +79,6 @@ public class Boat {
             return false;
         }
         return boatImpact[partAlongLength(column, row)][partAlongWidth(column, row)];
-    }
-
-    public boolean repair(int column, int row) {
-        if (isSunk() || !isTouched(column, row)) {
-            return false;
-        }
-        boatImpact[partAlongLength(column, row)][partAlongWidth(column, row)] = false;
-        return true;
     }
 
     public boolean isSunk() {

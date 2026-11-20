@@ -9,6 +9,8 @@ mvn javafx:run
 
 La commande se lance depuis ce dossier (celui qui contient `pom.xml`). Maven télécharge JavaFX et Gson, la bibliothèque qui lit le fichier JSON.
 
+**Sans Maven, sous Windows :** double-cliquer sur `lancer.cmd` (ou taper `.\lancer.cmd` dans un terminal ouvert dans ce dossier). Le script télécharge JavaFX et Gson avec `curl.exe`, compile avec le JDK installé (17 ou plus) et lance le jeu. Tout ce qu'il produit va dans `target/`, qui n'est pas suivi par git.
+
 ## Le jeu
 
 **Le menu** propose trois choix, puis le bouton **Jouer** :
@@ -33,7 +35,7 @@ La commande se lance depuis ce dossier (celui qui contient `pom.xml`). Maven té
 **Le placement.** Chaque joueur pose ses bateaux un par un. Un aperçu suit la souris : vert si le bateau peut être posé là, rouge sinon. Un bateau est horizontal ou vertical, entièrement dans la grille, sans en chevaucher un autre. Le bot place les siens au hasard.
 
 **La bataille.** Ma flotte est à gauche, la flotte adverse à droite. Les bateaux adverses restent cachés jusqu'à ce qu'ils soient coulés.
-- **On rejoue tant qu'on touche :** un tir qui touche ou qui coule permet de tirer encore. Un tir à l'eau ou annulé passe la main. Une case déjà visée est refusée, et le tour n'est pas perdu.
+- **On rejoue tant qu'on touche :** un tir qui touche ou qui coule permet de tirer encore. Un tir à l'eau passe la main. Une case déjà visée est refusée, et le tour n'est pas perdu.
 - **À l'eau :** petit point gris-bleu. **Touché :** rond rouge. **Coulé :** toutes les cases du bateau passent en rond bleu.
 - **En Solo,** le bot répond après un court délai, et rejoue lui aussi tant qu'il touche.
 - **En Multijoueur,** un écran « Au tour de Joueur 2 » cache les grilles entre deux tours, pour que chacun ne voie que sa propre flotte.
@@ -55,25 +57,15 @@ En Apocalypse, une barre de boutons sous les grilles propose les pouvoirs du jou
 - **À la place du tir :** utiliser un pouvoir prend tout le tour.
 - **Bateau à flot :** un pouvoir n'est proposé que si son bateau n'est pas coulé.
 - **Ciblage :** certains pouvoirs partent dès le clic sur leur bouton. Les autres demandent ensuite une case, et la zone visée s'affiche en orange au survol. Recliquer sur le bouton annule le choix.
-- **Résultat :** l'écran indique combien de tirs sont à l'eau, touchés, coulés ou annulés.
+- **Résultat :** l'écran indique combien de tirs sont à l'eau, touchés ou coulés. Un pouvoir ne tire jamais sur une case déjà visée.
 
 | Pouvoir | Bateau | Effet | Cible |
 |---|---|---|---|
 | Nucléaire | Destroyer | Tire sur toutes les cases d'une zone de 4 × 4, recalée dans la grille. | une case adverse (centre de la zone) |
 | Bombardement | Porte-avions | 8 tirs sur des cases adverses libres, au hasard. | aucune |
-| Torpille | Porte-avions | 1 tir au hasard sur une case libre d'un bateau adverse à flot : il touche à coup sûr, sauf si un Blindage ou un Leurre l'arrête. Sans effet s'il ne reste aucune case possible. | aucune |
-| Furtivité | Sous-marin | Pendant le tour adverse suivant, un tir sur le sous-marin compte « à l'eau ». | aucune |
+| Torpille | Porte-avions | 1 tir au hasard sur une case libre d'un bateau adverse à flot : il touche à coup sûr. Sans effet s'il ne reste aucune case possible. | aucune |
 | Tir de barrage | Croiseur | 3 cases alignées à partir de la case choisie, à l'horizontale ou à la verticale (R), recalées dans la grille. | une case adverse |
-| Blindage | Cuirassé | Le premier tir qui touche le cuirassé est annulé, puis le blindage disparaît. | aucune |
-| Reconnaissance aérienne | Porte-avions | Révèle une zone de 5 × 5 sans tirer : jaune s'il y a un bateau, blanc sinon. | une case adverse (centre de la zone) |
 | Missile de croisière | Sous-marin nucléaire | 4 tirs sur des cases adverses libres, au hasard. | aucune |
-| Brouillage | Frégate | L'adversaire ne peut pas utiliser de pouvoir à son tour suivant ; il tire normalement. | aucune |
-| Réparation | Navire de ravitaillement | Une case touchée d'un de ses bateaux non coulés redevient intacte. | une case de sa propre grille |
-| Leurre | Patrouilleur | Pendant le tour adverse suivant, un tir sur le patrouilleur est annulé. | aucune |
-
-Sur sa propre grille, un bateau protégé est entouré : violet pour la Furtivité, doré pour le Blindage, orange pour le Leurre.
-
-Un tir annulé par la Furtivité, le Blindage ou le Leurre ne marque pas la case : elle pourra être visée de nouveau. Sinon, le bateau protégé ne pourrait plus jamais couler et la partie ne finirait pas.
 
 ## Les données : `model/package-info.json`
 
@@ -82,7 +74,7 @@ Tout ce qui décrit le jeu est dans ce fichier, et non dans le code :
 | Catégorie | Contenu |
 |---|---|
 | `boatModel` | Les neuf bateaux : id, nom en anglais et en français, longueur, largeur et image. |
-| `boatPower` | Les onze pouvoirs : bateau lié (`shipId`), nom, taille de la zone (`size`), nombre de tirs (`hitNumber`) et type (`type`). |
+| `boatPower` | Les cinq pouvoirs : bateau lié (`shipId`), nom, taille de la zone (`size`), nombre de tirs (`hitNumber`) et type (`type`). |
 | `gameMode` | Les trois modes : taille de la grille, flotte à placer (id et quantité de chaque bateau), pouvoirs autorisés ou non. |
 | `playerMode` | Solo ou Multijoueur, avec le nombre de joueurs humains. |
 | `language` | Les langues proposées dans le menu. |
@@ -98,12 +90,12 @@ Les images des bateaux sont dans `src/main/java/assets/`, dessinées à l'horizo
 |---|---|
 | `Parameter` | Lit le fichier JSON une seule fois et garde la langue choisie. Donne le nom traduit d'un élément (`getWord`), les textes de l'écran (`getText`) et les données d'un mode de jeu ou de joueurs. |
 | `BoatModel` | Un bateau du JSON : id, longueur, largeur et image. Son nom suit la langue choisie. `getFleet(mode)` donne la flotte d'un mode de jeu. |
-| `Boat` | Un bateau posé : son modèle, sa case de départ, son orientation (`Boat.Orientation`), ses morceaux touchés et sa protection (`Boat.Protection` : aucune, furtivité, blindage ou leurre). Il sait s'il occupe une case, s'il tient dans la grille, s'il en chevauche un autre, s'il est coulé, et réparer un morceau. |
-| `BoardGame` | La grille d'un camp, à la taille du mode de jeu : ses bateaux, les tirs reçus et les cases révélées. Elle refuse une pose invalide, place une flotte au hasard, reçoit un tir et dit si toute la flotte est coulée. Un tir renvoie un `BoardGame.ShotResult` : à l'eau, touché, coulé, annulé ou déjà visé. Elle calcule aussi les zones des pouvoirs (carré, ligne). |
+| `Boat` | Un bateau posé : son modèle, sa case de départ, son orientation (`Boat.Orientation`) et ses morceaux touchés. Il sait s'il occupe une case, s'il tient dans la grille, s'il en chevauche un autre et s'il est coulé. |
+| `BoardGame` | La grille d'un camp, à la taille du mode de jeu : ses bateaux et les tirs reçus. Elle refuse une pose invalide, place une flotte au hasard, reçoit un tir et dit si toute la flotte est coulée. Un tir renvoie un `BoardGame.ShotResult` : à l'eau, touché, coulé ou déjà visé. Elle calcule aussi les zones des pouvoirs (carré, ligne). |
 | `BoatPower` | Un pouvoir du JSON : son bateau, sa taille, son nombre de tirs et son type (`BoatPower.Type`). `use` applique son effet et renvoie le résultat de chaque tir. |
-| `Player` | Un joueur : son nom, sa grille, les bateaux qu'il lui reste à placer, les pouvoirs déjà utilisés, s'il est brouillé, et ses statistiques (tirs, touchés, bateaux coulés). |
+| `Player` | Un joueur : son nom, sa grille, les bateaux qu'il lui reste à placer, les pouvoirs déjà utilisés et ses statistiques (tirs, touchés, bateaux coulés). |
 | `Bot` | Un `Player` qui place sa flotte au hasard et choisit ses tirs seul. Il n'utilise pas de pouvoirs. |
-| `Game` | La partie : les deux joueurs (le second est un `Bot` en Solo), la phase (`PLACEMENT`, `BATTLE`, `FINISHED`), le joueur dont c'est le tour et le gagnant. `usePower` vérifie qu'un pouvoir est permis, l'applique et passe la main ; à chaque changement de tour, elle met fin au brouillage et aux protections d'un tour. |
+| `Game` | La partie : les deux joueurs (le second est un `Bot` en Solo), la phase (`PLACEMENT`, `BATTLE`, `FINISHED`), le joueur dont c'est le tour et le gagnant. `usePower` vérifie qu'un pouvoir est permis, l'applique et passe la main. |
 
 ### Paquetage `view` (affichage uniquement)
 
@@ -111,7 +103,7 @@ Les images des bateaux sont dans `src/main/java/assets/`, dessinées à l'horizo
 |---|---|
 | `Main` | Lance l'application et ouvre la fenêtre. La classe JavaFX est une classe interne (`Main.App`), ce qui permet aussi de lancer le jeu avec le bouton Run de VS Code. |
 | `GameInterfaceGame` | Tout l'écran : le menu (`languageButton`, `displayGameModeSelection`, `displayPlayerModeSelection`, `startButton`), puis la partie (`displayGameBoard`) : les deux grilles, la barre des pouvoirs, les messages, l'écran de passage en Multijoueur et la fin. Elle relaie les clics et les touches à `Game`. |
-| `BoardView` | Une grille : l'eau, les bateaux, l'aperçu du bateau à poser, la zone visée par un pouvoir, les cases révélées, les bateaux protégés et les tirs. Un paramètre dit si les bateaux sont cachés (grille adverse). Elle transforme un clic en colonne et ligne. |
+| `BoardView` | Une grille : l'eau, les bateaux, l'aperçu du bateau à poser, la zone visée par un pouvoir et les tirs. Un paramètre dit si les bateaux sont cachés (grille adverse). Elle transforme un clic en colonne et ligne. |
 | `BoatView` | Un bateau : son image, à la longueur du bateau, tournée de 90° s'il est vertical et transparente quand il est coulé. |
 | `StatView` | Ébauche de l'écran de statistiques, pas encore reliée au jeu. |
 
@@ -165,14 +157,13 @@ Le `pom.xml` ne contient que `javafx-graphics`. Les boutons du menu sont donc de
 | Un bateau reste dans la grille et ne chevauche pas un autre bateau | `BoardGame.canPlace`, qui s'appuie sur `Boat.fitsIn` et `Boat.overlaps`. |
 | Chaque joueur pose exactement la flotte de son mode | `Player.placeBoat` refuse un bateau qui n'est pas dans sa liste à placer. |
 | Une case ne se vise qu'une fois, sans perdre son tour | `BoardGame.shoot` renvoie `ALREADY_SHOT`, et `Game` ne change pas de joueur. |
-| On rejoue après un tir qui touche ; la main passe après un tir à l'eau ou annulé | `Game.shoot` garde le même joueur après `HIT` ou `SUNK`, et passe la main après `MISS` ou `BLOCKED`. |
+| On rejoue après un tir qui touche ; la main passe après un tir à l'eau | `Game.shoot` garde le même joueur après `HIT` ou `SUNK`, et passe la main après `MISS`. |
 | Un pouvoir prend tout le tour, même s'il touche | `Game.usePower` passe toujours la main. |
 | Un bateau est coulé quand tous ses morceaux sont touchés | `Boat.isSunk`. |
 | La partie finit dès qu'une flotte est coulée | `BoardGame.isFleetSunk`, puis `Game` passe en phase `FINISHED`. |
 | On ne tire pas pendant le placement, ni pendant le tour du bot | `Game` refuse l'action hors de la bonne phase, et la vue ignore les clics pendant le tour du bot. |
-| Un pouvoir n'existe qu'en Apocalypse, une fois par partie, si son bateau est à flot et si le joueur n'est pas brouillé | `Game.usePower` et `Player.canUse`. |
+| Un pouvoir n'existe qu'en Apocalypse, une fois par partie, et si son bateau est à flot | `Game.usePower` et `Player.canUse`. |
 | Une case déjà tirée ne l'est pas une deuxième fois, même par un pouvoir | `BoatPower.use` ne tire que sur les cases libres (`BoardGame.getFreeCells`). |
-| Une réparation ne vise qu'une case touchée d'un bateau non coulé | `BoardGame.repair` refuse sinon ; le pouvoir n'est pas consommé et le joueur garde son tour. |
 
 ## Ce qui reste à faire
 

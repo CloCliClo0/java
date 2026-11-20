@@ -175,7 +175,6 @@ public class GameInterfaceGame extends StackPane {
             help.setText(Parameter.getText("placementHelp"));
         } else if (game.getPhase() == Game.Phase.BATTLE) {
             enemyView.setOnCellClicked(this::fire);
-            ownView.setOnCellClicked(this::repair);
             status.setText(String.format(Parameter.getText("yourTurn"), viewer.getName()));
             footer.getChildren().setAll(help);
             help.setText(Parameter.getText(game.arePowersAvailable() ? "battlePowerHelp" : "battleHelp"));
@@ -194,10 +193,6 @@ public class GameInterfaceGame extends StackPane {
         if (!game.arePowersAvailable() || game.isBotTurn()) {
             return;
         }
-        if (game.getCurrentPlayer().isJammed()) {
-            powerBar.getChildren().add(text(Parameter.getText("jammed"), 15, true));
-            return;
-        }
         List<BoatPower> powers = game.getUsablePowers();
         if (!powers.isEmpty()) {
             powerBar.getChildren().add(text(Parameter.getText("powers"), 15, true));
@@ -212,7 +207,7 @@ public class GameInterfaceGame extends StackPane {
         if (waiting) {
             return;
         }
-        if (!power.targetsEnemyBoard() && !power.targetsOwnBoard()) {
+        if (!power.needsTarget()) {
             applyPower(power, 0, 0);
             return;
         }
@@ -221,8 +216,6 @@ public class GameInterfaceGame extends StackPane {
         updateTargeting();
         if (selectedPower == null) {
             message.setText("");
-        } else if (power.targetsOwnBoard()) {
-            message.setText(String.format(Parameter.getText("powerRepairTarget"), power.getName()));
         } else {
             String key = power.getType() == BoatPower.Type.LINE ? "powerTargetLine" : "powerTarget";
             message.setText(String.format(Parameter.getText(key), power.getName()));
@@ -230,7 +223,7 @@ public class GameInterfaceGame extends StackPane {
     }
 
     private void updateTargeting() {
-        if (selectedPower != null && selectedPower.targetsEnemyBoard()) {
+        if (selectedPower != null) {
             BoatPower power = selectedPower;
             enemyView.setTargetShape((column, row) ->
                     power.getTargetCells(enemyView.getBoard(), column, row, powerOrientation));
@@ -266,9 +259,7 @@ public class GameInterfaceGame extends StackPane {
             return;
         }
         if (selectedPower != null) {
-            if (selectedPower.targetsEnemyBoard()) {
-                applyPower(selectedPower, column, row);
-            }
+            applyPower(selectedPower, column, row);
             return;
         }
         Player shooter = game.getCurrentPlayer();
@@ -280,20 +271,9 @@ public class GameInterfaceGame extends StackPane {
         afterAction(describe(result), shooter);
     }
 
-    private void repair(int column, int row) {
-        if (waiting || selectedPower == null || !selectedPower.targetsOwnBoard()) {
-            return;
-        }
-        applyPower(selectedPower, column, row);
-    }
-
     private void applyPower(BoatPower power, int column, int row) {
         Player user = game.getCurrentPlayer();
         List<BoardGame.ShotResult> results = game.usePower(power, column, row, powerOrientation);
-        if (results == null) {
-            message.setText(Parameter.getText("repairRefused"));
-            return;
-        }
         selectedPower = null;
         afterAction(report(power, results), user);
     }
@@ -380,9 +360,6 @@ public class GameInterfaceGame extends StackPane {
     }
 
     private String report(BoatPower power, List<BoardGame.ShotResult> results) {
-        if (!power.shoots()) {
-            return String.format(Parameter.getText("powerUsed"), power.getName());
-        }
         if (results.isEmpty()) {
             return String.format(Parameter.getText("powerNoEffect"), power.getName());
         }
@@ -395,7 +372,7 @@ public class GameInterfaceGame extends StackPane {
         }
         return String.format(Parameter.getText("powerReport"), power.getName(),
                 counts[BoardGame.ShotResult.MISS.ordinal()], counts[BoardGame.ShotResult.HIT.ordinal()],
-                counts[BoardGame.ShotResult.SUNK.ordinal()], counts[BoardGame.ShotResult.BLOCKED.ordinal()]);
+                counts[BoardGame.ShotResult.SUNK.ordinal()]);
     }
 
     private String describe(BoardGame.ShotResult result) {
@@ -406,8 +383,6 @@ public class GameInterfaceGame extends StackPane {
                 return Parameter.getText("hit");
             case SUNK:
                 return Parameter.getText("sunk");
-            case BLOCKED:
-                return Parameter.getText("blocked");
             default:
                 return Parameter.getText("alreadyShot");
         }

@@ -13,7 +13,6 @@ public class Player {
     private final List<BoatModel> fleet;
     private final List<BoatModel> boatsToPlace;
     private final Set<BoatPower> usedPowers = new HashSet<>();
-    private boolean jammed;
     private int shots;
     private int hits;
     private int sunkBoats;
@@ -87,19 +86,11 @@ public class Player {
     }
 
     public boolean canUse(BoatPower power) {
-        return !jammed && getAvailablePowers().contains(power);
+        return getAvailablePowers().contains(power);
     }
 
     public void markUsed(BoatPower power) {
         usedPowers.add(power);
-    }
-
-    public boolean isJammed() {
-        return jammed;
-    }
-
-    public void setJammed(boolean jammed) {
-        this.jammed = jammed;
     }
 
     public int getShots() {

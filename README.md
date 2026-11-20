@@ -72,7 +72,7 @@ Sujet libre. Un menu permet de choisir la langue (français ou anglais), le mode
 - **Notions travaillées :** héritage (`Bot` hérite de `Player`), encapsulation, énumérations (`Boat.Orientation`, `BoardGame.ShotResult`, `Game.Phase`), collections, lecture d'un fichier JSON (avec Gson) et de ressources, traduction en deux langues, générateur aléatoire injecté.
 - **Choix principal :** toutes les données du jeu (bateaux, tailles de grille, flottes, textes en anglais et en français) sont dans un fichier JSON : le code ne contient ni nom de bateau, ni taille, ni flotte. Les bateaux ne sont pas des sous-classes : `BoatModel` est une donnée du JSON et `Boat` un bateau posé sur la grille.
 - **Modèle :** `Parameter`, `BoatModel`, `Boat`, `BoatPower`, `BoardGame`, `Player`, `Bot`, `Game`. **Vue :** `Main`, `GameInterfaceGame`, `BoardView`, `BoatView`, `StatView`.
-- **État :** jouable de bout en bout, avec les onze pouvoirs des bateaux en mode Apocalypse. Reste l'écran de statistiques.
+- **État :** jouable de bout en bout, avec les cinq pouvoirs des bateaux en mode Apocalypse. Reste l'écran de statistiques.
 
 ## Notation
 
@@ -98,7 +98,7 @@ Les projets sont notés sur 20 points au total :
 | Les objets du modèle ne sont pas des formes JavaFX | `Particle` n'hérite de rien et ne contient aucun `Circle` | `Animal` et ses sous-classes n'ont aucune dépendance JavaFX | `Boat` n'hérite de rien : c'est `BoatView` qui l'affiche |
 | Pas de `instanceof` | oui | oui, ni `switch` ni `if` sur le type d'un animal | non : `Game` teste `instanceof Bot` pour savoir si c'est au bot de jouer, et `GameInterfaceGame` teste `instanceof Stage` |
 | Attributs privés, aucune variable `static` modifiable | oui | oui | attributs privés : oui. Variables `static` modifiables : la langue choisie (`Parameter`) et un cache d'images (`BoatView`) |
-| Vue légère | environ 105 lignes (limite : environ 150) | environ 245 lignes (limite : environ 250) | environ 750 lignes, dont 460 pour `GameInterfaceGame` (menu, partie et pouvoirs) |
+| Vue légère | environ 105 lignes (limite : environ 150) | environ 245 lignes (limite : environ 250) | environ 710 lignes, dont 450 pour `GameInterfaceGame` (menu, partie et pouvoirs) |
 | Le modèle fonctionne sans fenêtre | `World.step(dt)` | `World.nextTurn()` | `Game.shoot(colonne, ligne)` et `Game.playBot()` |
 
 Les choix de conception de la bataille navale sont détaillés dans [son README](batailleNavale/README.md).

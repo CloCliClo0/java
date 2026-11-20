@@ -10,7 +10,7 @@ import java.util.Locale;
 import java.util.Random;
 
 public class BoatPower {
-    public enum Type { AREA, RANDOM, MANDATORY_HIT, STEALTH, LINE, SHIELD, RECON, JAM, REPAIR, DECOY }
+    public enum Type { AREA, RANDOM, MANDATORY_HIT, LINE }
 
     private static final List<BoatPower> ALL = loadAll();
 
@@ -56,16 +56,8 @@ public class BoatPower {
         return Parameter.getWord("boatPower", id);
     }
 
-    public boolean targetsEnemyBoard() {
-        return type == Type.AREA || type == Type.LINE || type == Type.RECON;
-    }
-
-    public boolean targetsOwnBoard() {
-        return type == Type.REPAIR;
-    }
-
-    public boolean shoots() {
-        return type == Type.AREA || type == Type.LINE || type == Type.RANDOM || type == Type.MANDATORY_HIT;
+    public boolean needsTarget() {
+        return type == Type.AREA || type == Type.LINE;
     }
 
     public List<int[]> getTargetCells(BoardGame board, int column, int row, Boat.Orientation orientation) {
@@ -75,7 +67,6 @@ public class BoatPower {
     public List<BoardGame.ShotResult> use(Player user, Player opponent, int column, int row,
             Boat.Orientation orientation, Random random) {
         BoardGame enemy = opponent.getBoard();
-        BoardGame own = user.getBoard();
         List<BoardGame.ShotResult> results = new ArrayList<>();
         switch (type) {
             case AREA:
@@ -91,28 +82,6 @@ public class BoatPower {
                 break;
             case MANDATORY_HIT:
                 shootRandomly(user, opponent, enemy.getHittableCells(), random, results);
-                break;
-            case RECON:
-                for (int[] cell : getTargetCells(enemy, column, row, orientation)) {
-                    enemy.reveal(cell[0], cell[1]);
-                }
-                break;
-            case STEALTH:
-                own.protect(shipId, Boat.Protection.STEALTH);
-                break;
-            case SHIELD:
-                own.protect(shipId, Boat.Protection.SHIELD);
-                break;
-            case DECOY:
-                own.protect(shipId, Boat.Protection.DECOY);
-                break;
-            case JAM:
-                opponent.setJammed(true);
-                break;
-            case REPAIR:
-                if (!own.repair(column, row)) {
-                    return null;
-                }
                 break;
             default:
                 break;

@@ -22,11 +22,6 @@ public class BoardView extends Pane {
     private static final Color VALID_PREVIEW = Color.rgb(46, 160, 67, 0.35);
     private static final Color INVALID_PREVIEW = Color.rgb(220, 50, 50, 0.35);
     private static final Color TARGET = Color.rgb(255, 152, 0, 0.45);
-    private static final Color REVEALED_BOAT = Color.rgb(255, 193, 7, 0.75);
-    private static final Color REVEALED_WATER = Color.rgb(255, 255, 255, 0.55);
-    private static final Color STEALTH = Color.web("#7e57c2");
-    private static final Color SHIELD = Color.web("#f9a825");
-    private static final Color DECOY = Color.web("#ef6c00");
 
     private final BoardGame board;
     private final double cellSize;
@@ -91,23 +86,18 @@ public class BoardView extends Pane {
             if (!hideBoats || boat.isSunk()) {
                 boatLayer.getChildren().add(new BoatView(boat, cellSize));
             }
-            if (!hideBoats && boat.getProtection() != Boat.Protection.NONE) {
-                addProtection(boat);
-            }
         }
 
         shotLayer.getChildren().clear();
         for (int column = 0; column < board.getColumns(); column++) {
             for (int row = 0; row < board.getRows(); row++) {
-                Boat boat = board.getBoatAt(column, row);
                 if (board.isShot(column, row)) {
+                    Boat boat = board.getBoatAt(column, row);
                     if (boat == null) {
                         addMiss(column, row);
                     } else {
                         addHit(column, row, boat.isSunk() ? SUNK : HIT);
                     }
-                } else if (hideBoats && board.isRevealed(column, row)) {
-                    addSquare(shotLayer, column, row, boat == null ? REVEALED_WATER : REVEALED_BOAT);
                 }
             }
         }
@@ -128,27 +118,6 @@ public class BoardView extends Pane {
             for (int[] cell : targetShape.apply(hoverColumn, hoverRow)) {
                 addSquare(previewLayer, cell[0], cell[1], TARGET);
             }
-        }
-    }
-
-    private void addProtection(Boat boat) {
-        Rectangle outline = new Rectangle(boat.getX() * cellSize, boat.getY() * cellSize,
-                boat.getColumns() * cellSize, boat.getRows() * cellSize);
-        outline.setFill(Color.TRANSPARENT);
-        outline.setStroke(protectionColor(boat.getProtection()));
-        outline.setStrokeWidth(cellSize * 0.12);
-        outline.setMouseTransparent(true);
-        boatLayer.getChildren().add(outline);
-    }
-
-    private Color protectionColor(Boat.Protection protection) {
-        switch (protection) {
-            case STEALTH:
-                return STEALTH;
-            case SHIELD:
-                return SHIELD;
-            default:
-                return DECOY;
         }
     }
 

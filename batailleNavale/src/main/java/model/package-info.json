@@ -87,13 +87,6 @@
             "custom": {"hitNumber": 1, "type": "mandatoryHit"}
         },
         {
-            "id": 4,
-            "shipId": 2,
-            "name": {"en": "Stealth", "fr": "Furtivité"},
-            "size": null,
-            "custom": {"hitNumber": 0, "type": "Stealth"}
-        },
-        {
             "id": 5,
             "shipId": 3,
             "name": {"en": "Barrage", "fr": "Tir de barrage"},
@@ -101,46 +94,11 @@
             "custom": {"hitNumber": 3, "type": "Line"}
         },
         {
-            "id": 6,
-            "shipId": 4,
-            "name": {"en": "Shield", "fr": "Blindage"},
-            "size": null,
-            "custom": {"hitNumber": 1, "type": "Shield"}
-        },
-        {
-            "id": 7,
-            "shipId": 5,
-            "name": {"en": "Recon", "fr": "Reconnaissance aérienne"},
-            "size": 5,
-            "custom": {"hitNumber": 0, "type": "Recon"}
-        },
-        {
             "id": 8,
             "shipId": 6,
             "name": {"en": "Cruise Missile", "fr": "Missile de croisière"},
             "size": null,
             "custom": {"hitNumber": 4, "type": "Random"}
-        },
-        {
-            "id": 9,
-            "shipId": 7,
-            "name": {"en": "Jam", "fr": "Brouillage"},
-            "size": null,
-            "custom": {"hitNumber": 1, "type": "Jam"}
-        },
-        {
-            "id": 10,
-            "shipId": 8,
-            "name": {"en": "Repair", "fr": "Réparation"},
-            "size": null,
-            "custom": {"hitNumber": 1, "type": "Repair"}
-        },
-        {
-            "id": 11,
-            "shipId": 9,
-            "name": {"en": "Decoy", "fr": "Leurre"},
-            "size": null,
-            "custom": {"hitNumber": 1, "type": "Decoy"}
         }
     ],
     "gameMode": [
@@ -237,14 +195,9 @@
         {"key": "battlePowerHelp", "name": {"en": "Click the enemy fleet: fire    Click a power to use it instead    Esc: quit", "fr": "Clic sur la flotte adverse : tirer    Clic sur un pouvoir : l'utiliser à la place    Échap : quitter"}},
         {"key": "powerTarget", "name": {"en": "%s: click the enemy fleet", "fr": "%s : cliquez sur la flotte adverse"}},
         {"key": "powerTargetLine", "name": {"en": "%s: click the enemy fleet    R: rotate", "fr": "%s : cliquez sur la flotte adverse    R : tourner"}},
-        {"key": "powerRepairTarget", "name": {"en": "%s: click a hit cell of your fleet", "fr": "%s : cliquez sur une case touchée de votre flotte"}},
-        {"key": "repairRefused", "name": {"en": "Pick a hit cell of a boat that is not sunk", "fr": "Choisissez une case touchée d'un bateau qui n'est pas coulé"}},
-        {"key": "powerUsed", "name": {"en": "Power used: %s", "fr": "Pouvoir utilisé : %s"}},
         {"key": "powerNoEffect", "name": {"en": "%s: no effect", "fr": "%s : sans effet"}},
         {"key": "powerSingle", "name": {"en": "%s: %s", "fr": "%s : %s"}},
-        {"key": "powerReport", "name": {"en": "%s: %d miss, %d hit, %d sunk, %d blocked", "fr": "%s : %d à l'eau, %d touché(s), %d coulé(s), %d annulé(s)"}},
-        {"key": "blocked", "name": {"en": "Shot blocked!", "fr": "Tir annulé !"}},
-        {"key": "playAgain", "name": {"en": "Play again!", "fr": "Rejouez !"}},
-        {"key": "jammed", "name": {"en": "Jammed: no power this turn", "fr": "Brouillé : pas de pouvoir ce tour-ci"}}
+        {"key": "powerReport", "name": {"en": "%s: %d miss, %d hit, %d sunk", "fr": "%s : %d à l'eau, %d touché(s), %d coulé(s)"}},
+        {"key": "playAgain", "name": {"en": "Play again!", "fr": "Rejouez !"}}
     ]
 }

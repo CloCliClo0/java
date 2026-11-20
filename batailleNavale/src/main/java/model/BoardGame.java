@@ -6,14 +6,13 @@ import java.util.List;
 import java.util.Random;
 
 public class BoardGame {
-    public enum ShotResult { MISS, HIT, SUNK, BLOCKED, ALREADY_SHOT }
+    public enum ShotResult { MISS, HIT, SUNK, ALREADY_SHOT }
 
     private static final int MAX_PLACEMENT_ATTEMPTS = 10000;
 
     private final int columns;
     private final int rows;
     private final boolean[][] shots;
-    private final boolean[][] revealed;
     private final List<Boat> boats = new ArrayList<>();
 
     public BoardGame(int gameMode) {
@@ -24,7 +23,6 @@ public class BoardGame {
         this.columns = columns;
         this.rows = rows;
         this.shots = new boolean[columns][rows];
-        this.revealed = new boolean[columns][rows];
     }
 
     public int getColumns() {
@@ -90,33 +88,13 @@ public class BoardGame {
         if (shots[column][row]) {
             return ShotResult.ALREADY_SHOT;
         }
+        shots[column][row] = true;
         Boat boat = getBoatAt(column, row);
         if (boat == null) {
-            shots[column][row] = true;
             return ShotResult.MISS;
         }
-        switch (boat.getProtection()) {
-            case STEALTH:
-                return ShotResult.MISS;
-            case DECOY:
-                return ShotResult.BLOCKED;
-            case SHIELD:
-                boat.setProtection(Boat.Protection.NONE);
-                return ShotResult.BLOCKED;
-            default:
-                break;
-        }
-        shots[column][row] = true;
         boat.hit(column, row);
         return boat.isSunk() ? ShotResult.SUNK : ShotResult.HIT;
-    }
-
-    public boolean isRevealed(int column, int row) {
-        return revealed[column][row];
-    }
-
-    public void reveal(int column, int row) {
-        revealed[column][row] = true;
     }
 
     public List<int[]> getFreeCells() {
@@ -135,7 +113,7 @@ public class BoardGame {
         List<int[]> cells = new ArrayList<>();
         for (int[] cell : getFreeCells()) {
             Boat boat = getBoatAt(cell[0], cell[1]);
-            if (boat != null && !boat.isSunk() && boat.getProtection() != Boat.Protection.STEALTH) {
+            if (boat != null && !boat.isSunk()) {
                 cells.add(cell);
             }
         }
@@ -176,34 +154,6 @@ public class BoardGame {
             }
         }
         return false;
-    }
-
-    public void protect(int boatModelId, Boat.Protection protection) {
-        for (Boat boat : boats) {
-            if (boat.getModel().getId() == boatModelId && !boat.isSunk()) {
-                boat.setProtection(protection);
-            }
-        }
-    }
-
-    public void endTemporaryProtections() {
-        for (Boat boat : boats) {
-            if (boat.getProtection() == Boat.Protection.STEALTH || boat.getProtection() == Boat.Protection.DECOY) {
-                boat.setProtection(Boat.Protection.NONE);
-            }
-        }
-    }
-
-    public boolean repair(int column, int row) {
-        if (!isInside(column, row) || !shots[column][row]) {
-            return false;
-        }
-        Boat boat = getBoatAt(column, row);
-        if (boat == null || !boat.repair(column, row)) {
-            return false;
-        }
-        shots[column][row] = false;
-        return true;
     }
 
     private static int clamp(int value, int max) {
