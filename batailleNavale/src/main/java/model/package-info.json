@@ -1,0 +1,250 @@
+{
+    "boatModel": [
+        {
+            "id": 1,
+            "name": {"en": "Destroyer", "fr": "Destroyer"},
+            "length": 2,
+            "width": 1,
+            "image": "destroyer.png"
+        },
+        {
+            "id": 2,
+            "name": {"en": "Submarine", "fr": "Sous-marin"},
+            "length": 3,
+            "width": 1,
+            "image": "sous_marin.png"
+        },
+        {
+            "id": 3,
+            "name": {"en": "Cruiser", "fr": "Croiseur"},
+            "length": 3,
+            "width": 1,
+            "image": "croiseur.png"
+        },
+        {
+            "id": 4,
+            "name": {"en": "Battleship", "fr": "Cuirassé"},
+            "length": 4,
+            "width": 1,
+            "image": "cuirasse.png"
+        },
+        {
+            "id": 5,
+            "name": {"en": "Carrier", "fr": "Porte-avions"},
+            "length": 5,
+            "width": 1,
+            "image": "porte_avions.png"
+        },
+        {
+            "id": 6,
+            "name": {"en": "Nuclear Submarine", "fr": "Sous-marin nucléaire"},
+            "length": 4,
+            "width": 1,
+            "image": "sous_marin_nucleaire.png"
+        },
+        {
+            "id": 7,
+            "name": {"en": "Frigate", "fr": "Frégate"},
+            "length": 2,
+            "width": 1,
+            "image": "fregate.png"
+        },
+        {
+            "id": 8,
+            "name": {"en": "Supply Ship", "fr": "Navire de ravitaillement"},
+            "length": 3,
+            "width": 1,
+            "image": "ravitaillement.png"
+        },
+        {
+            "id": 9,
+            "name": {"en": "Patrol Boat", "fr": "Patrouilleur"},
+            "length": 1,
+            "width": 1,
+            "image": "patrouilleur.png"
+        }
+    ],
+    "boatPower": [
+        {
+            "id": 1,
+            "shipId": 1,
+            "name": {"en": "Nuclear", "fr": "Nucléaire"},
+            "size": 4,
+            "custom": {"hitNumber": 0, "type": "Area"}
+        },
+        {
+            "id": 2,
+            "shipId": 5,
+            "name": {"en": "Bombardment", "fr": "Bombardement"},
+            "size": null,
+            "custom": {"hitNumber": 8, "type": "Random"}
+        },
+        {
+            "id": 3,
+            "shipId": 5,
+            "name": {"en": "Torpedo", "fr": "Torpille"},
+            "size": 1,
+            "custom": {"hitNumber": 1, "type": "mandatoryHit"}
+        },
+        {
+            "id": 4,
+            "shipId": 2,
+            "name": {"en": "Stealth", "fr": "Furtivité"},
+            "size": null,
+            "custom": {"hitNumber": 0, "type": "Stealth"}
+        },
+        {
+            "id": 5,
+            "shipId": 3,
+            "name": {"en": "Barrage", "fr": "Tir de barrage"},
+            "size": 3,
+            "custom": {"hitNumber": 3, "type": "Line"}
+        },
+        {
+            "id": 6,
+            "shipId": 4,
+            "name": {"en": "Shield", "fr": "Blindage"},
+            "size": null,
+            "custom": {"hitNumber": 1, "type": "Shield"}
+        },
+        {
+            "id": 7,
+            "shipId": 5,
+            "name": {"en": "Recon", "fr": "Reconnaissance aérienne"},
+            "size": 5,
+            "custom": {"hitNumber": 0, "type": "Recon"}
+        },
+        {
+            "id": 8,
+            "shipId": 6,
+            "name": {"en": "Cruise Missile", "fr": "Missile de croisière"},
+            "size": null,
+            "custom": {"hitNumber": 4, "type": "Random"}
+        },
+        {
+            "id": 9,
+            "shipId": 7,
+            "name": {"en": "Jam", "fr": "Brouillage"},
+            "size": null,
+            "custom": {"hitNumber": 1, "type": "Jam"}
+        },
+        {
+            "id": 10,
+            "shipId": 8,
+            "name": {"en": "Repair", "fr": "Réparation"},
+            "size": null,
+            "custom": {"hitNumber": 1, "type": "Repair"}
+        },
+        {
+            "id": 11,
+            "shipId": 9,
+            "name": {"en": "Decoy", "fr": "Leurre"},
+            "size": null,
+            "custom": {"hitNumber": 1, "type": "Decoy"}
+        }
+    ],
+    "gameMode": [
+        {
+            "name": {"en": "Classic", "fr": "Classique"},
+            "gameBoardLength": 10,
+            "gameBoardWidth": 10,
+            "powerAvailable": false,
+            "shipsToPlace": [
+                {"id": 1, "quantity": 1},
+                {"id": 2, "quantity": 1},
+                {"id": 3, "quantity": 1},
+                {"id": 4, "quantity": 1},
+                {"id": 5, "quantity": 1}
+            ]
+        },
+        {
+            "name": {"en": "Advanced", "fr": "Avancé"},
+            "gameBoardLength": 15,
+            "gameBoardWidth": 15,
+            "powerAvailable": false,
+            "shipsToPlace": [
+                {"id": 1, "quantity": 1},
+                {"id": 6, "quantity": 1, "power": "nuclear"},
+                {"id": 7, "quantity": 1},
+                {"id": 3, "quantity": 1},
+                {"id": 4, "quantity": 1},
+                {"id": 5, "quantity": 1},
+                {"id": 8, "quantity": 1}
+            ]
+        },
+        {
+            "name": {"en": "apocalypse", "fr": "Apocalypse"},
+            "gameBoardLength": 20,
+            "gameBoardWidth": 20,
+            "powerAvailable": true,
+            "shipsToPlace": [
+                {"id": 1, "quantity": 1},
+                {"id": 2, "quantity": 1},
+                {"id": 3, "quantity": 1},
+                {"id": 4, "quantity": 1},
+                {"id": 5, "quantity": 1},
+                {"id": 6, "quantity": 1},
+                {"id": 7, "quantity": 1},
+                {"id": 8, "quantity": 1},
+                {"id": 9, "quantity": 1}
+            ]
+        }
+    ],
+    "playerMode": [
+        {
+            "name": {"en": "Single Player", "fr": "Solo"},
+            "playerNumber": 1
+        },
+        {
+            "name": {"en": "Multiplayer", "fr": "Multijoueur"},
+            "playerNumber": 2
+        }
+    ],
+    "language": [
+        {
+            "name": "English",
+            "code": "en"
+        },
+        {
+            "name": "French",
+            "code": "fr"
+        }
+    ],
+    "text": [
+        {"key": "title", "name": {"en": "Battleship", "fr": "Bataille navale"}},
+        {"key": "language", "name": {"en": "Language", "fr": "Langue"}},
+        {"key": "gameMode", "name": {"en": "Game mode", "fr": "Mode de jeu"}},
+        {"key": "playerMode", "name": {"en": "Players", "fr": "Joueurs"}},
+        {"key": "start", "name": {"en": "Play", "fr": "Jouer"}},
+        {"key": "backToMenu", "name": {"en": "Back to menu", "fr": "Retour au menu"}},
+        {"key": "player", "name": {"en": "Player", "fr": "Joueur"}},
+        {"key": "myFleet", "name": {"en": "My fleet", "fr": "Ma flotte"}},
+        {"key": "enemyFleet", "name": {"en": "Enemy fleet", "fr": "Flotte adverse"}},
+        {"key": "placeBoat", "name": {"en": "%s: place your %s", "fr": "%s : placez votre %s"}},
+        {"key": "placementHelp", "name": {"en": "Click: place    R: rotate    Space: random placement    Esc: quit", "fr": "Clic : poser    R : tourner    Espace : placement aléatoire    Échap : quitter"}},
+        {"key": "cannotPlace", "name": {"en": "The boat can't be placed here", "fr": "Impossible de placer le bateau ici"}},
+        {"key": "yourTurn", "name": {"en": "%s: your turn to fire", "fr": "%s : à vous de tirer"}},
+        {"key": "battleHelp", "name": {"en": "Click the enemy fleet: fire    Esc: quit", "fr": "Clic sur la flotte adverse : tirer    Échap : quitter"}},
+        {"key": "botTurn", "name": {"en": "The bot is thinking...", "fr": "Le bot réfléchit..."}},
+        {"key": "miss", "name": {"en": "Miss", "fr": "À l'eau"}},
+        {"key": "hit", "name": {"en": "Hit!", "fr": "Touché !"}},
+        {"key": "sunk", "name": {"en": "Hit and sunk!", "fr": "Touché, coulé !"}},
+        {"key": "alreadyShot", "name": {"en": "Already targeted, pick another cell", "fr": "Case déjà visée, choisissez-en une autre"}},
+        {"key": "botShot", "name": {"en": "Bot: %s", "fr": "Le bot : %s"}},
+        {"key": "handOver", "name": {"en": "%s's turn\nClick to continue", "fr": "Au tour de %s\nCliquez pour continuer"}},
+        {"key": "winner", "name": {"en": "%s wins!", "fr": "%s a gagné !"}},
+        {"key": "powers", "name": {"en": "Powers:", "fr": "Pouvoirs :"}},
+        {"key": "battlePowerHelp", "name": {"en": "Click the enemy fleet: fire    Click a power to use it instead    Esc: quit", "fr": "Clic sur la flotte adverse : tirer    Clic sur un pouvoir : l'utiliser à la place    Échap : quitter"}},
+        {"key": "powerTarget", "name": {"en": "%s: click the enemy fleet", "fr": "%s : cliquez sur la flotte adverse"}},
+        {"key": "powerTargetLine", "name": {"en": "%s: click the enemy fleet    R: rotate", "fr": "%s : cliquez sur la flotte adverse    R : tourner"}},
+        {"key": "powerRepairTarget", "name": {"en": "%s: click a hit cell of your fleet", "fr": "%s : cliquez sur une case touchée de votre flotte"}},
+        {"key": "repairRefused", "name": {"en": "Pick a hit cell of a boat that is not sunk", "fr": "Choisissez une case touchée d'un bateau qui n'est pas coulé"}},
+        {"key": "powerUsed", "name": {"en": "Power used: %s", "fr": "Pouvoir utilisé : %s"}},
+        {"key": "powerNoEffect", "name": {"en": "%s: no effect", "fr": "%s : sans effet"}},
+        {"key": "powerSingle", "name": {"en": "%s: %s", "fr": "%s : %s"}},
+        {"key": "powerReport", "name": {"en": "%s: %d miss, %d hit, %d sunk, %d blocked", "fr": "%s : %d à l'eau, %d touché(s), %d coulé(s), %d annulé(s)"}},
+        {"key": "blocked", "name": {"en": "Shot blocked!", "fr": "Tir annulé !"}},
+        {"key": "playAgain", "name": {"en": "Play again!", "fr": "Rejouez !"}},
+        {"key": "jammed", "name": {"en": "Jammed: no power this turn", "fr": "Brouillé : pas de pouvoir ce tour-ci"}}
+    ]
+}

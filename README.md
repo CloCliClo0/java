@@ -8,7 +8,7 @@ Ce dépôt contient mes projets du cours de Java avancé. Chaque projet est un p
 |---|---|---|---|---|
 | Particules | [`particule/`](particule/) | 8 | Des particules colorées se déplacent en plein écran et rebondissent entre elles. | Réalisé |
 | Wa-Tor | [`wator/`](wator/) | 6 | Des thons et des requins vivent, se reproduisent et se mangent sur une planète recouverte d'eau. | Réalisé |
-| Bataille navale | [`batailleNavale/`](batailleNavale/) | 6 | Le joueur pose sa flotte puis tire à tour de rôle contre un ordinateur qui cherche ses bateaux. | En cours |
+| Bataille navale | [`batailleNavale/`](batailleNavale/) | 6 | Deux camps posent leur flotte puis se tirent dessus à tour de rôle, contre le bot ou à deux, en français ou en anglais. | Jouable, en cours |
 
 ```
 java/
@@ -30,21 +30,22 @@ java/
     ├── pom.xml
     ├── README.md      classes et choix de conception
     └── src/main/java/
-        ├── model/     la logique (aucun import JavaFX)
+        ├── assets/    les images des bateaux
+        ├── model/     la logique (aucun import JavaFX) et le fichier de données JSON
         └── view/      l'affichage JavaFX
 ```
 
 ## Lancer un projet
 
-Il faut un JDK 21 ou plus et Maven ; JavaFX est téléchargé par Maven. Les commandes se lancent depuis le dossier du projet (celui qui contient son `pom.xml`), pas depuis la racine du dépôt :
+Il faut un JDK 21 ou plus et Maven ; JavaFX (et Gson pour la bataille navale) est téléchargé par Maven. Les commandes se lancent depuis le dossier du projet (celui qui contient son `pom.xml`), pas depuis la racine du dépôt :
 
 | Projet | Commande |
 |---|---|
 | Particules | `cd particule` puis `mvn javafx:run` |
 | Wa-Tor | `cd wator` puis `mvn javafx:run` |
-| Bataille navale | `cd batailleNavale` puis `mvn javafx:run` (pas encore jouable : le projet est en cours) |
+| Bataille navale | `cd batailleNavale` puis `mvn javafx:run` |
 
-Dans Particules et Wa-Tor, **Espace** met en pause et relance, et **Échap** quitte. Dans la bataille navale, **Échap** quitte aussi ; le reste se joue à la souris (voir son README). Pour seulement compiler : `mvn clean compile`.
+Dans Particules et Wa-Tor, **Espace** met en pause et relance, et **Échap** quitte. Dans la bataille navale, on pose ses bateaux et on tire à la souris, **R** tourne le bateau en cours, **Espace** place toute la flotte au hasard et **Échap** quitte (voir son README). Pour seulement compiler : `mvn clean compile`.
 
 ## Les projets en bref
 
@@ -66,12 +67,12 @@ Une mer sans bord, en grille de cases de 10 px, où des thons et des requins agi
 
 ### Bataille navale ([détails](batailleNavale/README.md))
 
-Sujet libre. Le joueur pose sa flotte de cinq bateaux sur une grille de 10 × 10, puis tire à tour de rôle sur la grille de l'ordinateur, qui cherche les siens. La première flotte entièrement coulée perd.
+Sujet libre. Un menu permet de choisir la langue (français ou anglais), le mode de jeu (Classique 10 × 10, Avancé 15 × 15, Apocalypse 20 × 20, avec une flotte de 5 à 9 bateaux) et les joueurs (Solo contre le bot, ou Multijoueur à deux sur le même écran). Chaque camp pose sa flotte, puis ils tirent à tour de rôle, et un tir qui touche permet de rejouer. La première flotte entièrement coulée perd.
 
-- **Notions travaillées :** énumérations qui portent des données et du comportement (`Orientation`, `BoatType`), record (`Position`), encapsulation, collections, générateur aléatoire injecté.
-- **Choix principal :** la vue ne reçoit jamais les bateaux adverses, seulement l'état de chaque case (`CellState`), et le bot ne connaît que le résultat de ses propres tirs. Tous les bateaux se comportent pareil : seuls leur taille et leur nom changent, donc c'est une donnée (`BoatType`) et non une sous-classe.
-- **Modèle :** `Position`, `Orientation`, `BoatType`, `Boat`, `ShotResult`, `CellState`, `Grid`, `FleetPlacer`, `Bot`, `Game`. **Vue :** `Main`, `GridPane`, `PiecePane`, `Colors`.
-- **État :** en cours. Les fichiers sont créés, la logique reste à écrire.
+- **Notions travaillées :** héritage (`Bot` hérite de `Player`), encapsulation, énumérations (`Boat.Orientation`, `BoardGame.ShotResult`, `Game.Phase`), collections, lecture d'un fichier JSON (avec Gson) et de ressources, traduction en deux langues, générateur aléatoire injecté.
+- **Choix principal :** toutes les données du jeu (bateaux, tailles de grille, flottes, textes en anglais et en français) sont dans un fichier JSON : le code ne contient ni nom de bateau, ni taille, ni flotte. Les bateaux ne sont pas des sous-classes : `BoatModel` est une donnée du JSON et `Boat` un bateau posé sur la grille.
+- **Modèle :** `Parameter`, `BoatModel`, `Boat`, `BoatPower`, `BoardGame`, `Player`, `Bot`, `Game`. **Vue :** `Main`, `GameInterfaceGame`, `BoardView`, `BoatView`, `StatView`.
+- **État :** jouable de bout en bout, avec les onze pouvoirs des bateaux en mode Apocalypse. Reste l'écran de statistiques.
 
 ## Notation
 
@@ -90,14 +91,14 @@ Les projets sont notés sur 20 points au total :
 
 ### Comment elles sont respectées
 
-| Règle | Particules | Wa-Tor |
-|---|---|---|
-| Logique dans `model`, affichage dans `view` | `model` : 5 classes, `view` : 2 | `model` : 10 classes, `view` : 5 |
-| Aucun import `javafx` dans `model`, et `model` n'utilise pas `view` | oui | oui |
-| Un animal ou une particule n'est pas une forme JavaFX | `Particle` n'hérite de rien et ne contient aucun `Circle` | `Animal` et ses sous-classes n'ont aucune dépendance JavaFX |
-| Pas de `instanceof` | oui | oui, ni `switch` ni `if` sur le type d'un animal |
-| Attributs privés, aucune variable `static` modifiable | oui | oui |
-| Vue légère | environ 105 lignes (limite : environ 150) | environ 245 lignes (limite : environ 250) |
-| Le modèle fonctionne sans fenêtre | `World.step(dt)` | `World.nextTurn()` |
+| Règle | Particules | Wa-Tor | Bataille navale |
+|---|---|---|---|
+| Logique dans `model`, affichage dans `view` | `model` : 5 classes, `view` : 2 | `model` : 10 classes, `view` : 5 | `model` : 8 classes et le fichier JSON, `view` : 5 |
+| Aucun import `javafx` dans `model`, et `model` n'utilise pas `view` | oui | oui | oui (`model` utilise Gson, pas JavaFX) |
+| Les objets du modèle ne sont pas des formes JavaFX | `Particle` n'hérite de rien et ne contient aucun `Circle` | `Animal` et ses sous-classes n'ont aucune dépendance JavaFX | `Boat` n'hérite de rien : c'est `BoatView` qui l'affiche |
+| Pas de `instanceof` | oui | oui, ni `switch` ni `if` sur le type d'un animal | non : `Game` teste `instanceof Bot` pour savoir si c'est au bot de jouer, et `GameInterfaceGame` teste `instanceof Stage` |
+| Attributs privés, aucune variable `static` modifiable | oui | oui | attributs privés : oui. Variables `static` modifiables : la langue choisie (`Parameter`) et un cache d'images (`BoatView`) |
+| Vue légère | environ 105 lignes (limite : environ 150) | environ 245 lignes (limite : environ 250) | environ 750 lignes, dont 460 pour `GameInterfaceGame` (menu, partie et pouvoirs) |
+| Le modèle fonctionne sans fenêtre | `World.step(dt)` | `World.nextTurn()` | `Game.shoot(colonne, ligne)` et `Game.playBot()` |
 
-La bataille navale suit les mêmes règles ; ses choix de conception sont dans [son README](batailleNavale/README.md). Ce tableau sera complété quand son code sera écrit.
+Les choix de conception de la bataille navale sont détaillés dans [son README](batailleNavale/README.md).
